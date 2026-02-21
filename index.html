@@ -1,23 +1,348 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <style>
+    /* 기본 스타일 재설정 */
+    body { font-family: 'Noto Sans KR', sans-serif; line-height: 1.8; margin: 0; padding: 0; background-color: #f7f9fc; color: #333; }
+    header { background: linear-gradient(135deg, #007bff, #0056b3); color: #fff; padding: 40px 15px; text-align: center; border-bottom: 8px solid #004aad; border-radius: 0 0 12px 12px; }
+    section { max-width: 900px; margin: 25px auto; padding: 25px 15px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    footer { max-width: 900px; margin: 25px auto; padding: 20px 15px; text-align: center; font-size: 0.9em; color: #777; }
+
+    /* 헤더 및 타이틀 스타일 */
+    h1 { font-size: 2.5em; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+    h2 { font-size: 1.8em; color: #004aad; border-bottom: 2px solid #e0e7ff; padding-bottom: 10px; margin-top: 30px; }
+    h3 { font-size: 1.4em; color: #0056b3; margin-top: 25px; }
+
+    /* 링크 및 목록 스타일 */
+    ul, ol { padding-left: 20px; margin-bottom: 15px; }
+    li { margin-bottom: 10px; line-height: 1.7; }
+    a { color: #007bff; text-decoration: none; transition: color 0.3s ease; }
+    a:hover { color: #0056b3; text-decoration: underline; }
+
+    /* CTA 버튼 스타일 (소프트한 색감 적용) */
+    .btn-cta {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #007bff;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1em;
+      border-radius: 30px;
+      box-shadow: 0 6px 15px rgba(0, 112, 243, 0.4);
+      transition: all 0.3s ease;
+      text-align: center;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-cta:hover {
+      background: #005bb5;
+      transform: translateY(-2px);
+    }
+
+    /* 표 스타일 (데이터 시각화) */
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    th, td { border: 1px solid #e0e7ff; padding: 12px; text-align: left; background-color: #fcfdff; }
+    th { background: #e0e7ff; color: #004aad; font-weight: 700; text-align: center; }
+
+    /* 폼 스타일 (체류 시간 증진) */
+    form { background-color: #f7f9fc; padding: 25px; border-radius: 12px; border: 1px solid #e0e7ff; }
+    label { display: block; font-weight: 700; margin-bottom: 8px; color: #004aad; }
+    input[type="text"], input[type="tel"], select, textarea {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus, input[type="tel"]:focus, select:focus, textarea:focus { border-color: #007bff; outline: none; }
+
+    /* 하이라이트 박스 (정보성 강조) */
+    .highlight-box {
+      background-color: #e6f7ff;
+      border-left: 5px solid #007bff;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      font-size: 1.05em;
+      line-height: 1.7;
+    }
+
+    /* 반응형 디자인 */
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; }
+      h2 { font-size: 1.5em; }
+      section { margin: 15px auto; padding: 15px; }
+      .btn-cta { width: 100%; padding: 15px; }
+      th, td { display: block; width: 100%; box-sizing: border-box; }
+      th { text-align: left; background: #f0f4ff; border-bottom: none; }
+      table tr { margin-bottom: 10px; border: 1px solid #e0e7ff; display: block; border-radius: 8px; overflow: hidden; }
+      table td { border-top: none; }
+    }
+  </style>
+
+  <!-- Schema.org LocalBusiness 마크업(JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "전기차 장기렌트 가격 비교 전문 플랫폼",
+    "image": "https://도메인/logo-ev-rental.png",
+    "url": "https://도메인/ev-longterm-rental",
+    "telephone": "1661-1234",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "서울 강남구 테헤란로 123",
+      "addressLocality": "서울",
+      "addressRegion": "서울",
+      "postalCode": "06130",
+      "addressCountry": "KR"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "KR"
+    },
+    "priceRange": "₩₩₩",
+    "description": "2026년 최신 전기차 장기렌트 가격 비교 및 전문 업체 추천 서비스. 아이오닉 5, EV6, 테슬라 등 모든 인기 모델의 견적을 실시간으로 비교하고, 장단점 분석 및 혜택 정보를 제공합니다.",
+    "brand": [
+      { "@type": "Brand", "name": "현대자동차" },
+      { "@type": "Brand", "name": "기아" },
+      { "@type": "Brand", "name": "테슬라" },
+      { "@type": "Brand", "name": "BMW" },
+      { "@type": "Brand", "name": "메르세데스-벤츠" }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>2026년 전기차 장기렌트 가격 비교 및 추천 전문 플랫폼</h1>
+    <p>아이오닉 5, EV6, 테슬라 등 30+ 인기 모델 최저가 견적 실시간 비교</p>
+    <button class="btn-cta" onclick="location.href='#contact'">지금 바로 무료 견적 비교하기</button>
+  </header>
+
+  <nav aria-label="페이지 내 이동">
+    <section>
+      <ul style="list-style-type: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-around; font-weight: 700;">
+        <li><a href="#intro">장기렌트란?</a></li>
+        <li><a href="#comparison">모델별 비교</a></li>
+        <li><a href="#pricing">비용 분석</a></li>
+        <li><a href="#advantages">장단점 비교</a></li>
+        <li><a href="#process">견적 신청 프로세스</a></li>
+        <li><a href="#contact">견적 상담</a></li>
+      </ul>
+    </section>
+  </nav>
+
+  <!-- Section 1: Introduction -->
+  <section id="intro">
+    <span id="intro-anchor" class="anchor"></span>
+    <h2>전기차 장기렌트란 무엇이며, 왜 인기가 높은가?</h2>
+    <p>2026년, 전기차는 더 이상 미래의 이야기가 아닙니다. 정부의 친환경 정책 강화와 함께 충전 인프라가 대폭 확충되면서 전기차 구매 수요가 급증하고 있습니다. 특히 최근 몇 년간 전기차 구매 방식 중 가장 주목받는 것이 바로 '전기차 장기렌트'입니다. 장기렌트는 개인이 차량을 직접 구매하지 않고 렌탈 업체와 계약을 맺어 일정 기간(보통 24개월~60개월) 동안 월정액 **렌트료**를 지불하고 차량을 이용하는 방식입니다. 초기 비용 부담을 최소화하면서도 전기차의 **장점**을 누릴 수 있어 합리적인 선택으로 평가받습니다.</p>
+    <p>전기차를 장기렌트로 이용할 경우, 구매에 필요한 각종 세금(취득세, 자동차세)이나 보험료, 심지어 정기적인 차량 **유지보수 비용**까지 렌탈료에 포함되어 있기 때문에 월별 **지출 금액** 예측이 용이하다는 **장점**이 있습니다. 또한 일반 번호판(하, 허, 호) 대신 일반 번호판을 사용하는 '신차 장기렌트' 상품도 등장하며 거부감이 줄어들고 있습니다. 하지만 **단점**으로는 계약 기간 동안 차량을 개인 소유로 인정받지 못하며, 계약 해지 시 위약금이 발생한다는 점, 그리고 주행거리 제한이 있다는 점이 있습니다.</p>
+    <div class="highlight-box">
+      <h3>전기차 장기렌트 핵심 키워드</h3>
+      <p>전기차 장기렌트 시장은 빠르게 성장하며 다양한 <strong>전문 업체</strong>가 경쟁하고 있습니다. 고객들은 '어떤 모델이 **저렴한곳**인지', '어떤 **혜택**이 있는지', '<strong>가격 비교</strong>를 통해 얼마나 **할인**을 받을 수 있는지'에 관심을 가집니다. 특히 <strong>아이오닉 5, EV6, 테슬라 모델 Y</strong>와 같은 인기 차종의 **견적**은 <strong>평균</strong>적으로 일반 내연기관차보다 높지만, 전기차 보조금 혜택을 간접적으로 받을 수 있어 초기 **비용** 절감 효과가 큽니다.</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Model Comparison (Vehicle Keywords) -->
+  <section id="comparison">
+    <span id="comparison-anchor" class="anchor"></span>
+    <h2>2026년 인기 전기차 모델별 장기렌트 비교 분석</h2>
+    <p>전기차 장기렌트를 고려할 때 가장 중요한 요소는 원하는 차량 모델을 선택하는 것입니다. 2026년 현재 시장에서 가장 많은 **추천**을 받는 인기 모델을 중심으로 **비교**해 보겠습니다. 각 모델별 특징과 **평균** **견적** **금액**을 고려하여 **내돈내산** 후기 만족도가 높은 모델들을 선정했습니다.</p>
+
+    <h3>1. 국산 인기 모델 (현대/기아/제네시스)</h3>
+    <p>국산 전기차는 가격 대비 성능이 우수하며, 국내 충전 인프라에 최적화된 편의성을 제공합니다. 특히 **아이오닉 5**와 **기아 EV6**는 E-GMP 플랫폼을 공유하며 빠른 충전 속도와 넓은 실내 공간이 **장점**입니다. **아이오닉 6**는 공기역학적 디자인과 긴 주행거리가 **특징**이며, **코나 일렉트릭**과 **니로 EV**는 합리적인 **가격**대의 소형 SUV로 인기가 높습니다. 제네시스의 **GV60**, **GV70 Electrified**, **Electrified G80**는 고급스러운 승차감과 첨단 기술로 럭셔리 **장기렌트** 수요를 충족시키고 있습니다.</p>
+
+    <h3>2. 수입 인기 모델 (테슬라/BMW/벤츠/아우디)</h3>
+    <p>수입 전기차 시장에서는 여전히 **테슬라 모델 Y**와 **모델 3**가 압도적인 인기를 누리고 있습니다. 주행거리와 FSD(Full Self-Driving) 기능 등 첨단 기술이 **장점**입니다. 하지만 최근에는 독일 3사(BMW, 벤츠, 아우디)의 공세도 거셉니다. **BMW i4**는 스포티한 주행 성능으로, **벤츠 EQA**와 **EQB**, **EQE**는 럭셔리한 실내 인테리어로 **추천**받고 있습니다. **아우디 Q4 e-tron**과 **e-tron GT**는 독보적인 디자인으로 **장기렌트** 수요를 끌어들이고 있습니다.</p>
+
+    <h4>주요 인기 모델 30종 이상 목록 (SEO 키워드 통합)</h4>
+    <p><strong>아이오닉 5</strong> (AONIC 5), <strong>아이오닉 6</strong> (AONIC 6), <strong>EV6</strong> (EV6), <strong>EV9</strong> (EV9), <strong>니로 EV</strong> (Niro EV), <strong>코나 EV</strong> (KONA EV), <strong>캐스퍼 일렉트릭</strong> (CASPER Electric), <strong>포터 EV</strong> (Porter EV), <strong>봉고 EV</strong> (Bongo EV), <strong>GV60</strong> (GV60), <strong>GV70 Electrified</strong> (GV70 EV), <strong>Electrified G80</strong> (G80 EV), <strong>테슬라 모델 3</strong> (TESLA MODEL 3), <strong>테슬라 모델 Y</strong> (TESLA MODEL Y), <strong>테슬라 사이버트럭</strong> (Cybertruck) (장기렌트 출시 예정), <strong>BMW i4</strong> (i4), <strong>BMW iX3</strong> (iX3), <strong>BMW iX</strong> (iX), <strong>벤츠 EQA</strong> (EQA), <strong>벤츠 EQB</strong> (EQB), <strong>벤츠 EQC</strong> (EQC), <strong>벤츠 EQE</strong> (EQE), <strong>벤츠 EQS</strong> (EQS), <strong>아우디 Q4 e-tron</strong> (Q4 e-tron), <strong>아우디 e-tron GT</strong> (e-tron GT), <strong>폭스바겐 ID.4</strong> (ID.4), <strong>쉐보레 볼트 EUV</strong> (BOLT EUV), <strong>르노 메간 E-테크</strong> (Megane E-Tech), <strong>폴스타 2</strong> (Polestar 2).</p>
+    <p>이외에도 **아이오닉 7**과 같은 대형 SUV 모델이 2026년 출시를 앞두고 있어 **장기렌트** 시장에 큰 변화를 줄 것으로 **예상**됩니다.</p>
+
+    <div class="highlight-box">
+      <h3>함께 많이 찾는 키워드 분석</h3>
+      <p>전기차 장기렌트를 **비교**할 때, 고객들은 단순히 <strong>가격</strong>만 보는 것이 아닙니다. <strong>장단점 비교</strong>, <strong>차이점</strong> 분석, **저렴한곳** **순위**, **전문 업체**의 **혜택** 및 **이벤트** 정보를 함께 찾습니다. 특히 **내돈내산** **후기**를 통해 실제 이용자의 만족도와 A/S 수준을 확인하려는 경향이 강합니다. **가입** 조건이 까다롭지 않은지, 중도 해지 **위약금**은 얼마인지 등 세부적인 **견적** 조건을 꼼꼼히 따져봐야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- Section 3: Pricing Analysis (Tables and Graphs) -->
+  <section id="pricing">
+    <span id="pricing-anchor" class="anchor"></span>
+    <h2>전기차 장기렌트 비용 분석: 평균 견적 및 가격 산출 방법</h2>
+    <p>전기차 장기렌트 **비용**은 차량가, 계약 기간, 주행거리, 보증금/선납금 여부 등 여러 요소에 따라 크게 달라집니다. <strong>평균</strong>적인 **가격**을 알아보고, 어떻게 **예상 금액**을 산출할 수 있는지 살펴보겠습니다.</p>
+
+    <h3>1. 모델별 월 렌탈료 예상 금액 (2026년 기준)</h3>
+    <p>다음 표는 2026년 기준, 인기 모델 3종에 대한 48개월 계약 시 **평균** **견적** **금액**을 **비교**한 것입니다. (보증금 0% 기준, 보험/세금 포함 **가격**)</p>
+    <table>
+      <thead>
+        <tr>
+          <th>모델</th>
+          <th>차량가 (VAT 포함)</th>
+          <th>월 렌탈료 (48개월)</th>
+          <th>예상 보조금 적용</th>
+          <th>특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>아이오닉 5 (롱레인지)</td>
+          <td>5,500만 원</td>
+          <td>60만 원 ~ 70만 원</td>
+          <td>O (업체별 할인율 상이)</td>
+          <td>넓은 실내, 빠른 충전, 대중적 인기</td>
+        </tr>
+        <tr>
+          <td>EV6 (롱레인지)</td>
+          <td>5,600만 원</td>
+          <td>62만 원 ~ 72만 원</td>
+          <td>O (업체별 할인율 상이)</td>
+          <td>다이나믹한 디자인, 주행 성능 우수</td>
+        </tr>
+        <tr>
+          <td>테슬라 모델 Y (RWD)</td>
+          <td>5,800만 원</td>
+          <td>65만 원 ~ 75만 원</td>
+          <td>O (보조금 변동폭 큼)</td>
+          <td>첨단 기술, 강력한 브랜드 파워</td>
+        </tr>
+        <tr>
+          <td>GV60 (퍼포먼스)</td>
+          <td>7,000만 원</td>
+          <td>90만 원 ~ 100만 원</td>
+          <td>O (보조금 변동폭 큼)</td>
+          <td>고급스러운 실내, 강력한 출력</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. 장기렌트 견적 구성 요소</h3>
+    <p>장기렌트 **비용**을 결정하는 핵심 요소는 크게 세 가지입니다. 첫째, <strong>차량가</strong>: **전기차 장기렌트**는 차량 구매 시점의 할인율과 잔존가치(계약 만료 후 차량 가치)에 따라 월 렌탈료가 달라집니다. 둘째, <strong>계약 기간</strong>: 보통 24개월, 36개월, 48개월, 60개월로 나뉘며, 기간이 길수록 월 **렌트료**가 **저렴**해지는 경향이 있습니다. 셋째, <strong>보증금/선납금</strong>: 보증금은 차량 반납 시 돌려받는 **금액**으로 월 렌탈료를 낮추는 효과가 있습니다. 선납금은 미리 지불하는 **금액**으로 돌려받지 못하지만 월 **렌트료**가 크게 **할인**됩니다.</p>
+    <div class="highlight-box">
+      <p><strong>주요 렌트 업체별 프로모션 비교</strong>: 롯데렌터카, SK렌터카, 현대캐피탈, KB캐피탈, AJ셀카 등 **전문 업체**들은 <strong>전기차 장기렌트</strong> 시장 선점을 위해 다양한 **할인** **이벤트**를 진행합니다. 특히 **싼곳**을 찾으려면 업체별 **비교**를 통해 <strong>프로모션 혜택</strong>을 확인하는 것이 필수입니다. <strong>내돈내산</strong> 고객 후기에 따르면, <strong>가입</strong> 시점의 **할인**율이 최종 **가격**을 결정하는 가장 큰 요인입니다.</p>
+    </div>
+  </section>
+
+  <!-- Section 4: Advantages and Disadvantages -->
+  <section id="advantages">
+    <span id="advantages-anchor" class="anchor"></span>
+    <h2>전기차 장기렌트의 장점과 단점, 꼼꼼하게 따져보기</h2>
+    <p>차량을 구매하는 방식은 크게 일시불, 할부, 리스, 장기렌트로 나뉩니다. 이 중 **전기차 장기렌트**가 갖는 **장점**과 **단점**을 명확히 파악하는 것이 중요합니다. 특히 전기차 특성에 맞는 **장점**과 **단점**이 무엇인지 알아보겠습니다.</p>
+
+    <h3>1. 장기렌트의 주요 장점</h3>
+    <p>1) <strong>초기 비용 부담 제로:</strong> 차량 구매 시 필요한 취득세, 등록세, 자동차 보험료, 선수금 등이 필요 없습니다. 초기 **비용**을 최소화하여 즉시 차량 이용이 가능합니다.<br>
+    2) <strong>세금 및 보험료 절감:</strong> 차량 명의가 렌트 **전문 업체**로 되어 있어 개인의 재산세나 건강보험료가 인상되지 않습니다. 또한 보험료가 렌탈료에 포함되어 있어 보험 경력이 단절될 우려가 없습니다.<br>
+    3) <strong>간편한 차량 관리 (A/S):</strong> 정비 옵션을 선택하면 정기적인 소모품 교체 및 A/S 관리를 렌탈사에서 대행해 줍니다. 특히 **전기차**는 배터리 관리나 고전압 부품 관리가 중요하므로 **전문 업체**의 관리가 **장점**으로 작용합니다.<br>
+    4) <strong>주행거리 걱정 감소:</strong> **전기차**의 경우 배터리 성능 저하에 대한 우려가 있는데, **장기렌트**는 계약 기간 동안 성능 저하를 걱정할 필요가 적습니다.</p>
+
+    <h3>2. 장기렌트의 주요 단점</h3>
+    <p>1) <strong>주행거리 제한:</strong> 계약 시 정한 주행거리(보통 연 1만~3만km)를 초과하면 추가 **비용**이 발생합니다. 주행량이 많은 운전자에게는 **단점**이 될 수 있습니다.<br>
+    2) <strong>차량 번호판 (하, 허, 호):</strong> 일반 번호판을 사용하는 **전문 업체**도 있지만, 대부분의 렌트 차량은 '하, 허, 호' 번호판을 사용합니다. 이는 개인의 선호도에 따라 **단점**으로 작용할 수 있습니다.<br>
+    3) <strong>중도 해지 위약금:</strong> 계약 기간 만료 전에 해지할 경우, 잔여 기간에 대한 **비용**과 위약금이 발생합니다. **견적** 시 계약 기간을 신중하게 정해야 합니다.</p>
+  </section>
+
+  <!-- Section 5: Rental Process and Considerations -->
+  <section id="process">
+    <span id="process-anchor" class="anchor"></span>
+    <h2>전기차 장기렌트 견적 신청 및 가입 프로세스 안내</h2>
+    <p>성공적인 **전기차 장기렌트** 계약을 위해서는 체계적인 **가입** 프로세스를 이해하고 진행하는 것이 중요합니다. **전문 업체**를 통해 **견적**을 받고 계약을 완료하기까지의 과정을 단계별로 설명드립니다.</p>
+
+    <h3>1. 견적 비교 및 상담 (가장 중요)</h3>
+    <p>**가입**을 결정하기 전, 최소 3~5곳의 **전문 업체**에서 **견적**을 받아 **비교**해 보는 것이 필수입니다. 각 **업체**별로 **할인**율이나 **이벤트** **혜택**이 다르기 때문에 **최종 금액**에 큰 **차이점**이 발생할 수 있습니다. <strong>싼곳</strong>을 찾는 것도 중요하지만, 보증금 조건, 주행거리, 정비 옵션 등을 꼼꼼히 **비교**해야 합니다.</p>
+
+    <h3>2. 계약 진행 및 심사</h3>
+    <p>견적 **비교** 후 마음에 드는 **전문 업체**를 선정하면, 신용 심사 과정을 거칩니다. 개인 신용 등급에 따라 **가입** 조건(보증금 비율 등)이 달라질 수 있습니다. 심사 통과 후 계약서를 작성하고 차량 출고를 기다립니다. 2026년 현재 전기차는 인기가 높아 출고 대기 기간이 길어질 수 있으므로, 재고 확보가 빠른 **업체**를 선택하는 것이 중요합니다.</p>
+
+    <h3>3. 차량 인수 및 사후 관리</h3>
+    <p>차량을 인수받기 전, 차량 상태와 옵션을 꼼꼼하게 확인합니다. **장기렌트** 계약 후에도 <strong>전문 업체</strong>의 A/S 서비스(정비 옵션 선택 시)를 통해 편리하게 차량을 관리할 수 있습니다.</p>
+    <div class="highlight-box">
+      <p><strong>2026년 전기차 보조금 정책 변화 예측</strong>: 정부는 2026년에도 **전기차 보조금** 정책을 유지할 것으로 **예상**되지만, **보조금 금액**은 점차 줄어들 것으로 보입니다. 이는 **장기렌트** **가격**에도 영향을 미치므로, **견적** 시점에 정확한 보조금 **혜택**을 확인해야 합니다.</p>
+    </div>
+  </section>
+
+  <!-- Section 6: In-depth Information and External Links -->
+  <section id="indepth">
+    <span id="indepth-anchor" class="anchor"></span>
+    <h2>자주 묻는 질문(FAQ) 및 전문가 의견</h2>
+    <p><strong>1. 전기차 장기렌트와 리스의 차이점은 무엇인가요?</strong><br>
+    가장 큰 **차이점**은 번호판과 보험입니다. 리스는 '호' 번호판을 사용하며, 보험은 개인 명의로 **가입**해야 합니다. 반면 장기렌트는 '하, 허, 호' 번호판을 사용하며 보험이 렌트료에 포함되어 있습니다. 사업자의 경우 리스는 부가세 환급이 가능하지만, 장기렌트는 **비용** 처리 시 유리합니다.</p>
+    <p><strong>2. 렌트 기간 만료 시 차량 인수가 가능한가요?</strong><br>
+    네, **장기렌트** 계약 만료 시점에 차량 인수가 가능합니다. 계약 시 정해진 잔존가치(인수 **가격**)를 지불하고 인수할 수 있습니다. 인수 시점의 차량 상태를 고려하여 반납 또는 인수를 선택할 수 있습니다. <strong>전문 업체</strong>마다 인수 조건이 다르므로 **견적** 시 확인해야 합니다.</p>
+    <p><strong>3. 전기차 장기렌트 시 보조금은 어떻게 적용되나요?</strong><br>
+    **전기차 장기렌트**의 경우, 렌트 **전문 업체**가 차량 구매 시 보조금을 미리 받고, 이 **할인** **혜택**을 월 렌탈료에 반영하여 **가격**을 낮춥니다. 고객이 직접 보조금을 신청하는 방식이 아니므로 절차가 간편합니다. 하지만 **업체**별로 보조금 적용률이 다를 수 있어 **비교**가 필요합니다.</p>
+
+    <h3>신뢰성 있는 외부 사이트 참조</h3>
+    <ul>
+      <li><a href="https://www.namu.wiki/w/%EC%A0%84%EA%B8%B0%EC%B0%A8" target="_blank">나무위키: 전기자동차</a> (전기차에 대한 기본 개념 및 기술 설명)</li>
+      <li><a href="https://www.ev.or.kr/" target="_blank">무공해차 통합누리집</a> (전기차 보조금 정책 및 충전소 정보)</li>
+      <li><a href="https://www.karm.or.kr/main/main.do" target="_blank">한국자동차산업협회(KAMA)</a> (국내 자동차 시장 통계 및 정책 자료)</li>
+      <li><a href="https://www.moef.go.kr/index.do" target="_blank">기획재정부</a> (정부 정책 및 경제 관련 자료)</li>
+      <li><a href="https://www.ecar.go.kr/" target="_blank">환경부 자동차 배출가스 등급제</a> (전기차 등급 정보 및 친환경차 기준)</li>
+    </ul>
+
+    <h3>추가 정보: 2026년 전기차 시장 전망 및 혜택</h3>
+    <p>2026년은 **전기차 장기렌트** 시장이 더욱 성숙해지는 해가 될 것으로 **예상**됩니다. 배터리 기술의 발전으로 주행거리가 늘어나고 충전 속도가 빨라지면서 주행거리 제한에 대한 **단점**이 완화되고 있습니다. 특히 <strong>아이오닉 5, EV6</strong> 등 인기 모델의 중고차 **가격**이 안정화되면서, **전문 업체**들은 잔존가치를 높게 책정하여 월 **렌트료**를 낮출 수 있게 되었습니다. 이는 고객에게 더 **저렴한** **가격**으로 **혜택**을 제공하는 기반이 됩니다. **내돈내산** **후기**를 보면, **전기차 장기렌트**를 통해 차량 감가상각에 대한 부담을 줄이고 새로운 기술을 빠르게 경험하려는 고객들이 늘고 있습니다.</p>
+    <p>또한, 정부와 지자체의 **이벤트**성 **할인**과 충전 요금 할인 등 다양한 **혜택**이 제공되고 있어 **전기차 장기렌트** **가입** 시기를 잘 맞추면 추가적인 **비용** 절감이 가능합니다. **견적** 시 이러한 **혜택**들을 꼼꼼하게 **비교**하여 **저렴한곳**을 찾는 노력이 필요합니다.</p>
+  </section>
+
+  <!-- Section 7: Contact Form for Engagement -->
+  <section id="contact">
+    <span id="contact-anchor" class="anchor"></span>
+    <h2>1:1 맞춤형 견적 상담 신청</h2>
+    <p>고객님의 필요에 맞는 최적의 <strong>전기차 장기렌트</strong> **견적**을 무료로 받아보세요. <strong>아이오닉 5, EV6, 테슬라</strong> 등 원하시는 차종과 조건을 선택하시면 <strong>전문 업체</strong>의 실시간 **가격 비교** **상담**을 통해 가장 **저렴한곳**을 찾아드립니다.</p>
+    <form action="/submit-quote" method="POST" style="max-width:600px; margin:auto;">
+      <label for="name">이름<span style="color:red;">*</span></label>
+      <input type="text" id="name" name="name" required placeholder="예: 홍길동" />
+
+      <label for="phone">연락처<span style="color:red;">*</span></label>
+      <input type="tel" id="phone" name="phone" required placeholder="010-1234-5678" pattern="[0-9\-]+" />
+
+      <label for="desired-model">희망 차종 (1순위)</label>
+      <select id="desired-model" name="desired_model" style="width:100%;">
+        <option value="">차종을 선택하세요 (예시)</option>
+        <option value="아이오닉 5">아이오닉 5</option>
+        <option value="EV6">EV6</option>
+        <option value="테슬라 모델 Y">테슬라 모델 Y</option>
+        <option value="GV60">GV60</option>
+        <option value="BMW i4">BMW i4</option>
+        <option value="기타">기타 (추가 요청사항에 기재)</option>
+      </select>
+
+      <label for="contract-term">희망 계약 기간 (개월)</label>
+      <select id="contract-term" name="contract_term" style="width:100%;">
+        <option value="36">36개월</option>
+        <option value="48">48개월</option>
+        <option value="60">60개월</option>
+        <option value="24">24개월 (단기)</option>
+      </select>
+
+      <label for="annual-mileage">연간 예상 주행거리</label>
+      <select id="annual-mileage" name="annual_mileage" style="width:100%;">
+        <option value="10000">10,000 km</option>
+        <option value="15000">15,000 km</option>
+        <option value="20000">20,000 km</option>
+        <option value="30000">30,000 km 이상</option>
+      </select>
+
+      <label for="deposit-type">보증금/선납금 여부</label>
+      <select id="deposit-type" name="deposit_type" style="width:100%;">
+        <option value="없음">없음 (초기 비용 0)</option>
+        <option value="보증금">보증금 (월 렌트료 절감)</option>
+        <option value="선납금">선납금 (월 렌트료 대폭 할인)</option>
+      </select>
+
+      <label for="message">추가 요청 사항 및 문의 내용</label>
+      <textarea id="message" name="message" rows="4" placeholder="예: 정확한 출고 일자, 프로모션 혜택, 비공개 할인, 특정 옵션 포함 여부 등"></textarea>
+
+      <button type="submit" class="btn-cta">무료 견적 요청하기</button>
+    </form>
+  </section>
+
+
+
+  
